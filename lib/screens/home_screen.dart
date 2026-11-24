@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/user_model.dart';
+import '../models/majors_data.dart';
 
 class HomeScreen extends StatelessWidget {
   final UserModel user;
