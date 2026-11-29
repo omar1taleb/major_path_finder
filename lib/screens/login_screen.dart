@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../main.dart';
-import '../models/user_model.dart';
 import 'register_screen.dart';
 import 'home_screen.dart';
 
@@ -12,39 +11,39 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  final TextEditingController _emailController = TextEditingController();
-  final TextEditingController _passwordController = TextEditingController();
+  final TextEditingController _controllerEmail = TextEditingController();
+  final TextEditingController _controllerPassword = TextEditingController();
+  String _message = '';
 
   @override
   void dispose() {
-    _emailController.dispose();
-    _passwordController.dispose();
+    _controllerEmail.dispose();
+    _controllerPassword.dispose();
     super.dispose();
   }
 
-  void _loginUser() {
-    String email = _emailController.text.trim();
-    String password = _passwordController.text.trim();
+  void loginUser() {
+    String email = _controllerEmail.text.trim();
+    String password = _controllerPassword.text.trim();
 
-    try {
-      UserModel loggedInUser = globalUsersList.firstWhere(
-        (user) => user.email == email && user.password == password,
-      );
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Login Successful! Welcome.')),
-      );
-
-      Navigator.of(context).push(
-        MaterialPageRoute(
-          builder: (context) => HomeScreen(user: loggedInUser),
-        ),
-      );
-    } catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Invalid Email or Password! (Note: Data clears on refresh)')),
-      );
+    for (int i = 0; i < emails.length; i++) {
+      if (emails[i] == email && passwords[i] == password) {
+        setState(() {
+          _message = '';
+        });
+        Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (context) => const HomeScreen(),
+            settings: RouteSettings(arguments: i),
+          ),
+        );
+        return;
+      }
     }
+
+    setState(() {
+      _message = 'Invalid email or password';
+    });
   }
 
   @override
@@ -54,82 +53,63 @@ class _LoginScreenState extends State<LoginScreen> {
         title: const Text('Welcome to Major Path Finder'),
         centerTitle: true,
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
+      body: Center(
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            // Email Field
-            TextField(
-              controller: _emailController,
-              decoration: const InputDecoration(
-                border: OutlineInputBorder(),
-                labelText: 'Email',
-                prefixIcon: Icon(Icons.email),
-              ),
-            ),
-            const SizedBox(height: 16.0),
-
-            // Password Field
-            TextField(
-              controller: _passwordController,
-              obscureText: true,
-              decoration: const InputDecoration(
-                border: OutlineInputBorder(),
-                labelText: 'Password',
-                prefixIcon: Icon(Icons.lock),
-              ),
-            ),
-            const SizedBox(height: 24.0),
-
-            // Login Button
+            const SizedBox(height: 30),
             SizedBox(
-              width: double.infinity,
+              width: 250,
               height: 50,
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF1E40AF),
-                  foregroundColor: Colors.white,
+              child: TextField(
+                controller: _controllerEmail,
+                decoration: const InputDecoration(
+                  border: OutlineInputBorder(),
+                  hintText: 'Email',
                 ),
-                onPressed: _loginUser,
-                child: const Text('Login', style: TextStyle(fontSize: 18)),
               ),
             ),
-            const SizedBox(height: 16.0),
-
-            // Continue as guest
-            TextButton(
+            const SizedBox(height: 15),
+            SizedBox(
+              width: 250,
+              height: 50,
+              child: TextField(
+                controller: _controllerPassword,
+                decoration: const InputDecoration(
+                  border: OutlineInputBorder(),
+                  hintText: 'Password',
+                ),
+              ),
+            ),
+            const SizedBox(height: 20),
+            ElevatedButton(
               onPressed: () {
-                UserModel guestUser = UserModel(
-                  name: 'Guest',
-                  email: 'guest@app.com',
-                  password: '',
-                  gender: 'N/A',
-                  track: 'General',
-                  isDarkMode: false,
-                );
+                loginUser();
+              },
+              child: const Text('Login', style: TextStyle(fontSize: 18)),
+            ),
+            const SizedBox(height: 15),
+            ElevatedButton(
+              onPressed: () {
                 Navigator.of(context).push(
                   MaterialPageRoute(
-                    builder: (context) => HomeScreen(user: guestUser),
+                    builder: (context) => const HomeScreen(),
+                    settings: const RouteSettings(arguments: -1),
                   ),
                 );
               },
-              child: const Text('Continue as guest', style: TextStyle(color: Color(0xFF475569))),
+              child: const Text('Continue as guest', style: TextStyle(fontSize: 18)),
             ),
-            const SizedBox(height: 16.0),
-
-            // Register Navigation
-            TextButton(
+            const SizedBox(height: 15),
+            ElevatedButton(
               onPressed: () {
                 Navigator.of(context).push(
                   MaterialPageRoute(builder: (context) => const RegisterScreen()),
                 );
               },
-              child: const Text(
-                "Don't have an account? Register",
-                style: TextStyle(color: Color(0xFF1E40AF), fontWeight: FontWeight.bold),
-              ),
+              child: const Text('Register', style: TextStyle(fontSize: 18)),
             ),
+            const SizedBox(height: 15),
+            Text(_message, style: const TextStyle(fontSize: 16)),
           ],
         ),
       ),

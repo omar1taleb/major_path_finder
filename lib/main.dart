@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
-import 'models/user_model.dart';
 import 'screens/login_screen.dart';
 
-// قائمة عامة لتخزين المستخدمين في الذاكرة (تنمسح عند الـ Refresh)
-List<UserModel> globalUsersList = [];
+List<String> names = [];
+List<String> emails = [];
+List<String> passwords = [];
+List<String> genders = [];
+List<String> tracks = [];
+List<bool> darkModes = [];
 
 void main() => runApp(const MyApp());
 
@@ -13,8 +16,8 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const MaterialApp(
-      title: 'Major Path Finder',
       debugShowCheckedModeBanner: false,
+      title: 'Major Path Finder',
       home: LoginScreen(),
     );
   }

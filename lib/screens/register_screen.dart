@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../main.dart';
-import '../models/user_model.dart';
+
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({Key? key}) : super(key: key);
 
@@ -9,48 +9,44 @@ class RegisterScreen extends StatefulWidget {
 }
 
 class _RegisterScreenState extends State<RegisterScreen> {
-  final TextEditingController _nameController = TextEditingController();
-  final TextEditingController _emailController = TextEditingController();
-  final TextEditingController _passwordController = TextEditingController();
+  final TextEditingController _controllerName = TextEditingController();
+  final TextEditingController _controllerEmail = TextEditingController();
+  final TextEditingController _controllerPassword = TextEditingController();
 
-  String? _selectedGender;
-  String? _selectedTrack;
-  bool _isDarkMode = false;
+  String _gender = 'Male';
+  String _track = 'SV';
+  bool _darkMode = false;
+  String _status = '';
 
   @override
   void dispose() {
-    _nameController.dispose();
-    _emailController.dispose();
-    _passwordController.dispose();
+    _controllerName.dispose();
+    _controllerEmail.dispose();
+    _controllerPassword.dispose();
     super.dispose();
   }
 
-  void _registerUser() {
-    if (_nameController.text.isNotEmpty &&
-        _emailController.text.isNotEmpty &&
-        _passwordController.text.isNotEmpty &&
-        _selectedGender != null &&
-        _selectedTrack != null) {
-      
-      globalUsersList.add(UserModel(
-        name: _nameController.text,
-        email: _emailController.text,
-        password: _passwordController.text,
-        gender: _selectedGender!,
-        track: _selectedTrack!,
-        isDarkMode: _isDarkMode,
-      ));
+  void saveUser() {
+    setState(() {
+      if (_controllerName.text.trim() == '' ||
+          _controllerEmail.text.trim() == '' ||
+          _controllerPassword.text.trim() == '') {
+        _status = 'Please fill all fields';
+        return;
+      }
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Registered Successfully! Please Login.')),
-      );
+      names.add(_controllerName.text.trim());
+      emails.add(_controllerEmail.text.trim());
+      passwords.add(_controllerPassword.text.trim());
+      genders.add(_gender);
+      tracks.add(_track);
+      darkModes.add(_darkMode);
 
-      Navigator.of(context).pop();
-    } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please fill all required fields and selections!')),
-      );
-    }
+      _controllerName.clear();
+      _controllerEmail.clear();
+      _controllerPassword.clear();
+      _status = 'Registered';
+    });
   }
 
   @override
@@ -60,135 +56,127 @@ class _RegisterScreenState extends State<RegisterScreen> {
         title: const Text('Welcome to Major Path Finder'),
         centerTitle: true,
       ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16.0),
+      body: Center(
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Full Name Input
-            TextField(
-              controller: _nameController,
-              decoration: const InputDecoration(
-                border: OutlineInputBorder(),
-                labelText: 'Full Name',
-                prefixIcon: Icon(Icons.person),
+            const SizedBox(height: 15),
+            SizedBox(
+              width: 250,
+              height: 50,
+              child: TextField(
+                controller: _controllerName,
+                decoration: const InputDecoration(
+                  border: OutlineInputBorder(),
+                  hintText: 'Full Name',
+                ),
               ),
             ),
-            const SizedBox(height: 16.0),
-
-            // Email Input
-            TextField(
-              controller: _emailController,
-              keyboardType: TextInputType.emailAddress,
-              decoration: const InputDecoration(
-                border: OutlineInputBorder(),
-                labelText: 'Email',
-                prefixIcon: Icon(Icons.email),
+            const SizedBox(height: 10),
+            SizedBox(
+              width: 250,
+              height: 50,
+              child: TextField(
+                controller: _controllerEmail,
+                decoration: const InputDecoration(
+                  border: OutlineInputBorder(),
+                  hintText: 'Email',
+                ),
               ),
             ),
-            const SizedBox(height: 16.0),
-
-            // Password Input
-            TextField(
-              controller: _passwordController,
-              obscureText: true,
-              decoration: const InputDecoration(
-                border: OutlineInputBorder(),
-                labelText: 'Password',
-                prefixIcon: Icon(Icons.lock),
-                suffixIcon: Icon(Icons.visibility),
+            const SizedBox(height: 10),
+            SizedBox(
+              width: 250,
+              height: 50,
+              child: TextField(
+                controller: _controllerPassword,
+                decoration: const InputDecoration(
+                  border: OutlineInputBorder(),
+                  hintText: 'Password',
+                ),
               ),
             ),
-            const SizedBox(height: 16.0),
-
-            const Text('Gender', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+            const SizedBox(height: 10),
             Row(
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Radio<String>(
+                const Text('Gender: ', style: TextStyle(fontSize: 16)),
+                Radio(
                   value: 'Male',
-                  groupValue: _selectedGender,
+                  groupValue: _gender,
                   onChanged: (val) {
                     setState(() {
-                      _selectedGender = val;
+                      _gender = val as String;
                     });
                   },
                 ),
                 const Text('Male'),
-                const SizedBox(width: 20),
-                Radio<String>(
+                Radio(
                   value: 'Female',
-                  groupValue: _selectedGender,
+                  groupValue: _gender,
                   onChanged: (val) {
                     setState(() {
-                      _selectedGender = val;
+                      _gender = val as String;
                     });
                   },
                 ),
                 const Text('Female'),
               ],
             ),
-            const SizedBox(height: 16.0),
-
-            DropdownButtonFormField<String>(
-              value: _selectedTrack,
-              decoration: const InputDecoration(
-                border: OutlineInputBorder(),
-                labelText: 'Bac Track',
-              ),
-              hint: const Text('Select your track (SV, SG, LH, SE, BT3, TS , LT)'),
-              items: ['SV', 'SG', 'LH', 'SE', 'BT3', 'TS' , 'LT'].map((String track) {
-                return DropdownMenuItem<String>(
-                  value: track,
-                  child: Text(track),
-                );
-              }).toList(),
-              onChanged: (newValue) {
-                setState(() {
-                  _selectedTrack = newValue;
-                });
-              },
-            ),
-            const SizedBox(height: 16.0),
-
-            const Text('Appearance', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-            CheckboxListTile(
-              title: const Text('Dark mode'),
-              value: _isDarkMode,
-              onChanged: (bool? value) {
-                setState(() {
-                  _isDarkMode = value ?? false;
-                });
-              },
-              controlAffinity: ListTileControlAffinity.leading,
-              contentPadding: EdgeInsets.zero,
-            ),
-            const SizedBox(height: 24.0),
-
-            SizedBox(
-              width: double.infinity,
-              height: 50,
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF1E40AF),
-                  foregroundColor: Colors.white,
+            const SizedBox(height: 10),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Text('Bac Track: ', style: TextStyle(fontSize: 16)),
+                DropdownMenu<String>(
+                  width: 150,
+                  initialSelection: 'SV',
+                  onSelected: (val) {
+                    setState(() {
+                      _track = val as String;
+                    });
+                  },
+                  dropdownMenuEntries: const [
+                    DropdownMenuEntry(value: 'SV', label: 'SV'),
+                    DropdownMenuEntry(value: 'SG', label: 'SG'),
+                    DropdownMenuEntry(value: 'LH', label: 'LH'),
+                    DropdownMenuEntry(value: 'SE', label: 'SE'),
+                    DropdownMenuEntry(value: 'BT3', label: 'BT3'),
+                    DropdownMenuEntry(value: 'TS', label: 'TS'),
+                    DropdownMenuEntry(value: 'LT', label: 'LT'),
+                  ],
                 ),
-                onPressed: _registerUser,
-                child: const Text('Register', style: TextStyle(fontSize: 18)),
-              ),
+              ],
             ),
-            const SizedBox(height: 16.0),
-
-            // Already have an account link
-            Center(
-              child: TextButton(
-                onPressed: () {
-                  Navigator.of(context).pop();
-                },
-                child: const Text(
-                  'Already have an account? Login',
-                  style: TextStyle(color: Color(0xFF1E40AF), fontWeight: FontWeight.bold),
+            const SizedBox(height: 10),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Text('Dark mode', style: TextStyle(fontSize: 16)),
+                Checkbox(
+                  value: _darkMode,
+                  onChanged: (bool? val) {
+                    setState(() {
+                      _darkMode = val as bool;
+                    });
+                  },
                 ),
-              ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            ElevatedButton(
+              onPressed: () {
+                saveUser();
+              },
+              child: const Text('Register', style: TextStyle(fontSize: 18)),
+            ),
+            const SizedBox(height: 8),
+            Text(_status, style: const TextStyle(fontSize: 16)),
+            const SizedBox(height: 8),
+            ElevatedButton(
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+              child: const Icon(Icons.navigate_before, size: 40),
             ),
           ],
         ),
