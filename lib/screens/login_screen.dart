@@ -26,7 +26,6 @@ class _LoginScreenState extends State<LoginScreen> {
     String email = _emailController.text.trim();
     String password = _passwordController.text.trim();
 
-    // البحث عن المستخدم في القائمة المؤقتة
     try {
       UserModel loggedInUser = globalUsersList.firstWhere(
         (user) => user.email == email && user.password == password,
@@ -36,7 +35,6 @@ class _LoginScreenState extends State<LoginScreen> {
         const SnackBar(content: Text('Login Successful! Welcome.')),
       );
 
-      // الانتقال إلى صفحة Home مع تمرير بيانات المستخدم (أسبوع 7)
       Navigator.of(context).push(
         MaterialPageRoute(
           builder: (context) => HomeScreen(user: loggedInUser),
@@ -102,7 +100,6 @@ class _LoginScreenState extends State<LoginScreen> {
             // Continue as guest
             TextButton(
               onPressed: () {
-                // تمرير يوزر افتراضي للزائر (Guest)
                 UserModel guestUser = UserModel(
                   name: 'Guest',
                   email: 'guest@app.com',

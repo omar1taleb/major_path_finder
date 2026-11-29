@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import '../main.dart';
 import '../models/user_model.dart';
-
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({Key? key}) : super(key: key);
 
@@ -16,7 +15,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   String? _selectedGender;
   String? _selectedTrack;
-  bool _isDarkMode = false; // الـ Checkbox الخاص بالـ Dark mode حسب تعديل الدكتور
+  bool _isDarkMode = false;
 
   @override
   void dispose() {
@@ -33,7 +32,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
         _selectedGender != null &&
         _selectedTrack != null) {
       
-      // إضافة المستخدم للقائمة العالمية
       globalUsersList.add(UserModel(
         name: _nameController.text,
         email: _emailController.text,
@@ -47,7 +45,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
         const SnackBar(content: Text('Registered Successfully! Please Login.')),
       );
 
-      // العودة لصفحة الـ Login باستخدام Navigator.pop (أسبوع 7)
       Navigator.of(context).pop();
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -104,7 +101,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
             ),
             const SizedBox(height: 16.0),
 
-            // Radio Buttons: Gender (أسبوع 6)
             const Text('Gender', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
             Row(
               children: [
@@ -133,15 +129,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
             ),
             const SizedBox(height: 16.0),
 
-            // Dropdown Menu: Bac Track (أسبوع 6)
             DropdownButtonFormField<String>(
               value: _selectedTrack,
               decoration: const InputDecoration(
                 border: OutlineInputBorder(),
                 labelText: 'Bac Track',
               ),
-              hint: const Text('Select your track (SV, SG, LH, SE)'),
-              items: ['SV', 'SG', 'LH', 'SE'].map((String track) {
+              hint: const Text('Select your track (SV, SG, LH, SE, BT3, TS , LT)'),
+              items: ['SV', 'SG', 'LH', 'SE', 'BT3', 'TS' , 'LT'].map((String track) {
                 return DropdownMenuItem<String>(
                   value: track,
                   child: Text(track),
@@ -155,7 +150,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
             ),
             const SizedBox(height: 16.0),
 
-            // Appearance Checkbox (تعديل الدكتور: إزالة الInterests ووضع Appearance مع Dark mode)
             const Text('Appearance', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
             CheckboxListTile(
               title: const Text('Dark mode'),
@@ -170,7 +164,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
             ),
             const SizedBox(height: 24.0),
 
-            // Register Button
             SizedBox(
               width: double.infinity,
               height: 50,

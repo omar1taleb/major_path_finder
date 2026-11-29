@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../models/user_model.dart';
-import '../models/majors_data.dart';
 
 class HomeScreen extends StatelessWidget {
   final UserModel user;
@@ -166,7 +165,16 @@ class HomeScreen extends StatelessWidget {
             ),
             const SizedBox(height: 12),
 
-            // Major Card 2: Business Administration
+            _buildMajorCard(
+              cardColor: cardColor,
+              textColor: textColor,
+              title: 'Technology & Engineering',
+              major: 'Engineer',
+              matchText: 'Possible match 90%',
+              matchColor: Colors.green,
+            ),
+            const SizedBox(height: 12),
+
             _buildMajorCard(
               cardColor: cardColor,
               textColor: textColor,
@@ -175,10 +183,30 @@ class HomeScreen extends StatelessWidget {
               matchText: 'Possible match 71%',
               matchColor: Colors.amber,
             ),
+            const SizedBox(height: 12),
+
+            _buildMajorCard(
+              cardColor: cardColor,
+              textColor: textColor,
+              title: 'LAW & Political Science',
+              major: 'LAW ',
+              matchText: 'Possible match 71%',
+              matchColor: Colors.amber,
+            ),
+            const SizedBox(height: 12),
+
+            _buildMajorCard(
+              cardColor: cardColor,
+              textColor: textColor,
+              title: 'Biology & Health Sciences',
+              major: 'Science & Health',
+              matchText: 'Possible match 60%',
+              matchColor: Colors.red,
+            ),
           ],
         ),
       ),
-      // Bottom Navigation Bar (مطابق للفيغما)
+      // Bottom Navigation Bar
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: 0,
         selectedItemColor: const Color(0xFF1E40AF),
