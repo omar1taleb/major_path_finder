@@ -8,6 +8,9 @@ List<String> genders = [];
 List<String> tracks = [];
 List<bool> darkModes = [];
 
+// Control app theme (false = Light, true = Dark)
+ValueNotifier<bool> isDarkNotifier = ValueNotifier<bool>(false);
+
 void main() => runApp(const MyApp());
 
 class MyApp extends StatelessWidget {
@@ -15,10 +18,18 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'Major Path Finder',
-      home: LoginScreen(),
+    return ValueListenableBuilder<bool>(
+      valueListenable: isDarkNotifier,
+      builder: (context, isDark, child) {
+        return MaterialApp(
+          debugShowCheckedModeBanner: false,
+          title: 'Major Path Finder',
+          theme: ThemeData.light(),
+          darkTheme: ThemeData.dark(),
+          themeMode: isDark ? ThemeMode.dark : ThemeMode.light,
+          home: const LoginScreen(),
+        );
+      },
     );
   }
 }

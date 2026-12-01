@@ -26,11 +26,12 @@ class _LoginScreenState extends State<LoginScreen> {
     String email = _controllerEmail.text.trim();
     String password = _controllerPassword.text.trim();
 
-    for (int i = 0; i < emails.length; i++) {
+    for (int i = emails.length - 1; i >= 0; i--) {
       if (emails[i] == email && passwords[i] == password) {
         setState(() {
           _message = '';
         });
+        isDarkNotifier.value = darkModes[i];
         Navigator.of(context).push(
           MaterialPageRoute(
             builder: (context) => const HomeScreen(),
@@ -90,6 +91,7 @@ class _LoginScreenState extends State<LoginScreen> {
             const SizedBox(height: 15),
             ElevatedButton(
               onPressed: () {
+                isDarkNotifier.value = false;
                 Navigator.of(context).push(
                   MaterialPageRoute(
                     builder: (context) => const HomeScreen(),

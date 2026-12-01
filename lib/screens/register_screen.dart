@@ -14,7 +14,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final TextEditingController _controllerPassword = TextEditingController();
 
   String _gender = 'Male';
-  String _track = 'SV';
+  String _track = '';
   bool _darkMode = false;
   String _status = '';
 
@@ -57,128 +57,131 @@ class _RegisterScreenState extends State<RegisterScreen> {
         centerTitle: true,
       ),
       body: Center(
-        child: Column(
-          children: [
-            const SizedBox(height: 15),
-            SizedBox(
-              width: 250,
-              height: 50,
-              child: TextField(
-                controller: _controllerName,
-                decoration: const InputDecoration(
-                  border: OutlineInputBorder(),
-                  hintText: 'Full Name',
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              const SizedBox(height: 15),
+              SizedBox(
+                width: 250,
+                height: 50,
+                child: TextField(
+                  controller: _controllerName,
+                  decoration: const InputDecoration(
+                    border: OutlineInputBorder(),
+                    hintText: 'Full Name',
+                  ),
                 ),
               ),
-            ),
-            const SizedBox(height: 10),
-            SizedBox(
-              width: 250,
-              height: 50,
-              child: TextField(
-                controller: _controllerEmail,
-                decoration: const InputDecoration(
-                  border: OutlineInputBorder(),
-                  hintText: 'Email',
+              const SizedBox(height: 10),
+              SizedBox(
+                width: 250,
+                height: 50,
+                child: TextField(
+                  controller: _controllerEmail,
+                  decoration: const InputDecoration(
+                    border: OutlineInputBorder(),
+                    hintText: 'Email',
+                  ),
                 ),
               ),
-            ),
-            const SizedBox(height: 10),
-            SizedBox(
-              width: 250,
-              height: 50,
-              child: TextField(
-                controller: _controllerPassword,
-                decoration: const InputDecoration(
-                  border: OutlineInputBorder(),
-                  hintText: 'Password',
+              const SizedBox(height: 10),
+              SizedBox(
+                width: 250,
+                height: 50,
+                child: TextField(
+                  controller: _controllerPassword,
+                  decoration: const InputDecoration(
+                    border: OutlineInputBorder(),
+                    hintText: 'Password',
+                  ),
                 ),
               ),
-            ),
-            const SizedBox(height: 10),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                const Text('Gender: ', style: TextStyle(fontSize: 16)),
-                Radio(
-                  value: 'Male',
-                  groupValue: _gender,
-                  onChanged: (val) {
-                    setState(() {
-                      _gender = val as String;
-                    });
-                  },
-                ),
-                const Text('Male'),
-                Radio(
-                  value: 'Female',
-                  groupValue: _gender,
-                  onChanged: (val) {
-                    setState(() {
-                      _gender = val as String;
-                    });
-                  },
-                ),
-                const Text('Female'),
-              ],
-            ),
-            const SizedBox(height: 10),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                const Text('Bac Track: ', style: TextStyle(fontSize: 16)),
-                DropdownMenu<String>(
-                  width: 150,
-                  initialSelection: 'SV',
-                  onSelected: (val) {
-                    setState(() {
-                      _track = val as String;
-                    });
-                  },
-                  dropdownMenuEntries: const [
-                    DropdownMenuEntry(value: 'SV', label: 'SV'),
-                    DropdownMenuEntry(value: 'SG', label: 'SG'),
-                    DropdownMenuEntry(value: 'LH', label: 'LH'),
-                    DropdownMenuEntry(value: 'SE', label: 'SE'),
-                    DropdownMenuEntry(value: 'BT3', label: 'BT3'),
-                    DropdownMenuEntry(value: 'TS', label: 'TS'),
-                    DropdownMenuEntry(value: 'LT', label: 'LT'),
-                  ],
-                ),
-              ],
-            ),
-            const SizedBox(height: 10),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                const Text('Dark mode', style: TextStyle(fontSize: 16)),
-                Checkbox(
-                  value: _darkMode,
-                  onChanged: (bool? val) {
-                    setState(() {
-                      _darkMode = val as bool;
-                    });
-                  },
-                ),
-              ],
-            ),
-            const SizedBox(height: 10),
-            ElevatedButton(
-              onPressed: () {
-                saveUser();
-              },
-              child: const Text('Register', style: TextStyle(fontSize: 18)),
-            ),
-            const SizedBox(height: 8),
-            Text(_status, style: const TextStyle(fontSize: 16)),
-            const SizedBox(height: 8),
-            ElevatedButton(
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
-              child: const Icon(Icons.navigate_before, size: 40),
-            ),
-          ],
+              const SizedBox(height: 10),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Text('Gender: ', style: TextStyle(fontSize: 16)),
+                  Radio(
+                    value: 'Male',
+                    groupValue: _gender,
+                    onChanged: (val) {
+                      setState(() {
+                        _gender = val as String;
+                      });
+                    },
+                  ),
+                  const Text('Male'),
+                  Radio(
+                    value: 'Female',
+                    groupValue: _gender,
+                    onChanged: (val) {
+                      setState(() {
+                        _gender = val as String;
+                      });
+                    },
+                  ),
+                  const Text('Female'),
+                ],
+              ),
+              const SizedBox(height: 10),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Text('Bac Track: ', style: TextStyle(fontSize: 16)),
+                  DropdownMenu<String>(
+                    width: 150,
+                    initialSelection: 'SV',
+                    onSelected: (val) {
+                      setState(() {
+                        _track = val ?? 'SV';
+                      });
+                    },
+                    dropdownMenuEntries: const [
+                      DropdownMenuEntry(value: 'SV', label: 'SV'),
+                      DropdownMenuEntry(value: 'SG', label: 'SG'),
+                      DropdownMenuEntry(value: 'LH', label: 'LH'),
+                      DropdownMenuEntry(value: 'SE', label: 'SE'),
+                      DropdownMenuEntry(value: 'BT3', label: 'BT3'),
+                      DropdownMenuEntry(value: 'TS', label: 'TS'),
+                      DropdownMenuEntry(value: 'LT', label: 'LT'),
+                    ],
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Text('Dark mode', style: TextStyle(fontSize: 16)),
+                  Checkbox(
+                    value: _darkMode,
+                    onChanged: (bool? val) {
+                      setState(() {
+                        _darkMode = val ?? false;
+                        isDarkNotifier.value = _darkMode;
+                      });
+                    },
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              ElevatedButton(
+                onPressed: () {
+                  saveUser();
+                },
+                child: const Text('Register', style: TextStyle(fontSize: 18)),
+              ),
+              const SizedBox(height: 8),
+              Text(_status, style: const TextStyle(fontSize: 16)),
+              const SizedBox(height: 8),
+              ElevatedButton(
+                onPressed: () {
+                  Navigator.of(context).pop();
+                },
+                child: const Icon(Icons.navigate_before, size: 40),
+              ),
+            ],
+          ),
         ),
       ),
     );
