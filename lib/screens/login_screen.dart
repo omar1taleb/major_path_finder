@@ -26,8 +26,8 @@ class _LoginScreenState extends State<LoginScreen> {
     String email = _controllerEmail.text.trim();
     String password = _controllerPassword.text.trim();
 
-    for (int i = emails.length - 1; i >= 0; i--) {
-      if (emails[i] == email && passwords[i] == password) {
+    for (int i = student.length - 1; i >= 0; i--) {
+      if (student[i]['email'] == email && student[i]['password'] == password) {
         setState(() {
           _message = '';
         });
@@ -53,6 +53,24 @@ class _LoginScreenState extends State<LoginScreen> {
       appBar: AppBar(
         title: const Text('Welcome to Major Path Finder'),
         centerTitle: true,
+        actions: [
+          ValueListenableBuilder<bool>(
+            valueListenable: isDarkNotifier,
+            builder: (context, isDark, child) {
+              return Row(
+                children: [
+                  const Text('Dark'),
+                  Checkbox(
+                    value: isDark,
+                    onChanged: (bool? val) {
+                      isDarkNotifier.value = val ?? false;
+                    },
+                  ),
+                ],
+              );
+            },
+          ),
+        ],
       ),
       body: Center(
         child: Column(

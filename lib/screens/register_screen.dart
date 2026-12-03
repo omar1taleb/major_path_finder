@@ -15,7 +15,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   String _gender = 'Male';
   String _track = '';
-  bool _darkMode = false;
   String _status = '';
 
   @override
@@ -35,12 +34,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
         return;
       }
 
-      names.add(_controllerName.text.trim());
-      emails.add(_controllerEmail.text.trim());
-      passwords.add(_controllerPassword.text.trim());
-      genders.add(_gender);
-      tracks.add(_track);
-      darkModes.add(_darkMode);
+      student.add({
+        'name': _controllerName.text.trim(),
+        'email': _controllerEmail.text.trim(),
+        'password': _controllerPassword.text.trim(),
+        'gender': _gender,
+        'track': _track,
+      });
+      darkModes.add(isDarkNotifier.value);
 
       _controllerName.clear();
       _controllerEmail.clear();
@@ -55,6 +56,24 @@ class _RegisterScreenState extends State<RegisterScreen> {
       appBar: AppBar(
         title: const Text('Welcome to Major Path Finder'),
         centerTitle: true,
+        actions: [
+          ValueListenableBuilder<bool>(
+            valueListenable: isDarkNotifier,
+            builder: (context, isDark, child) {
+              return Row(
+                children: [
+                  const Text('Dark'),
+                  Checkbox(
+                    value: isDark,
+                    onChanged: (bool? val) {
+                      isDarkNotifier.value = val ?? false;
+                    },
+                  ),
+                ],
+              );
+            },
+          ),
+        ],
       ),
       body: Center(
         child: SingleChildScrollView(
@@ -130,10 +149,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   const Text('Bac Track: ', style: TextStyle(fontSize: 16)),
                   DropdownMenu<String>(
                     width: 150,
-                    initialSelection: 'SV',
+                    hintText: 'Select Track',
                     onSelected: (val) {
                       setState(() {
-                        _track = val ?? 'SV';
+                        _track = val ?? '';
                       });
                     },
                     dropdownMenuEntries: const [
@@ -148,23 +167,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   ),
                 ],
               ),
-              const SizedBox(height: 10),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Text('Dark mode', style: TextStyle(fontSize: 16)),
-                  Checkbox(
-                    value: _darkMode,
-                    onChanged: (bool? val) {
-                      setState(() {
-                        _darkMode = val ?? false;
-                        isDarkNotifier.value = _darkMode;
-                      });
-                    },
-                  ),
-                ],
-              ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 15),
               ElevatedButton(
                 onPressed: () {
                   saveUser();
